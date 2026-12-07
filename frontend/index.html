@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>日常账本</title><link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">账</span>日常账本</a><span class="top-note">把每天的收支，记清楚。</span></header>
+<main>
+<div class="page-heading"><div><h1>我的收支</h1><p>一笔一笔，生活自有条理。</p></div><div class="month-picker"><button id="previous" class="icon-button" aria-label="上个月">‹</button><label class="sr-only" for="month">查看月份</label><input id="month" type="month" min="0001-01" max="9999-12"><button id="next" class="icon-button" aria-label="下个月">›</button><button id="current" class="quiet-button">本月</button></div></div>
+<div class="layout">
+<aside class="entry-panel"><div class="panel-heading"><h2>记一笔</h2><span aria-hidden="true">＋</span></div>
+<form id="entry-form" novalidate><fieldset id="entry-fields"><legend class="sr-only">收支信息</legend>
+<div class="type-switch"><label><input type="radio" name="type" value="expense" checked><span>− 支出</span></label><label><input type="radio" name="type" value="income"><span>＋ 收入</span></label></div>
+<label for="amount">金额 <span class="muted">（元）</span></label><div class="amount-input"><span aria-hidden="true">¥</span><input id="amount" name="amountFen" type="text" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="amount-hint form-message"></div><small id="amount-hint">大于 0，最多两位小数</small>
+<label for="date">日期</label><input id="date" name="occurredOn" type="date" min="0001-01-01" max="9999-12-31" aria-describedby="form-message">
+<div class="note-label"><label for="note">备注 <span class="muted">（选填）</span></label><small id="note-count">0 / 200</small></div><textarea id="note" name="note" rows="3" placeholder="这笔收支，想记些什么？" aria-describedby="note-count form-message"></textarea>
+<button id="save" class="primary-button" type="submit">保存这笔账</button></fieldset>
+<p id="form-message" class="form-message" role="status" aria-live="polite"></p></form>
+<p class="entry-footnote">保存前请核对，当前版本不支持修改或删除。</p></aside>
+<div class="overview"><section aria-labelledby="overview-title"><div class="section-heading"><h2 id="overview-title">月度概览</h2><button id="refresh" class="quiet-button">刷新数据</button></div>
+<div id="totals" class="totals" aria-live="polite"></div><p id="load-status" class="load-status" role="status"></p></section>
+<section class="chart-panel" aria-labelledby="chart-title"><div class="section-heading"><div><h2 id="chart-title">每日收支</h2><p class="muted">看见这个月的每一天</p></div><div class="legend"><span><i class="income-dot"></i>收入</span><span><i class="expense-dot"></i>支出</span></div></div><div id="chart"></div></section>
+<section class="details-panel" aria-labelledby="details-title"><div class="section-heading"><h2 id="details-title">月度明细</h2><span id="entry-count" class="muted"></span></div><div id="entries"></div></section>
+</div></div><footer>日常账本 · 人民币记账<span>简单记录，心中有数。</span></footer>
+</main><noscript>请启用 JavaScript 后使用账本。</noscript>
+</body></html>
